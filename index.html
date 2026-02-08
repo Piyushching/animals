@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Street Animal Care Bangalore</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-green-50 to-emerald-100 text-gray-800 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-lg fixed w-full z-10">
+    <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+      <h1 class="text-xl font-bold text-emerald-700">🐾 Street Animal Care Bangalore</h1>
+      <div class="space-x-4 text-sm">
+        <a href="#home" class="hover:text-emerald-600">Home</a>
+        <a href="#help" class="hover:text-emerald-600">How to Help</a>
+        <a href="#tips" class="hover:text-emerald-600">Tips</a>
+        <a href="#submit" class="hover:text-emerald-600">Share Ideas</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home" class="pt-28 pb-20 text-center px-6">
+    <h2 class="text-4xl font-bold mb-4">Care for Street Animals ❤️</h2>
+    <p class="max-w-2xl mx-auto text-lg">
+      Thousands of dogs, cats, and other animals live on the streets of Bangalore. 
+      Small acts of kindness like feeding, providing water, and getting medical help 
+      can save lives. Join our community to make the city safer for them.
+    </p>
+  </section>
+
+  <!-- How to Help -->
+  <section id="help" class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-10">Ways You Can Help</h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-emerald-50 p-6 rounded-2xl shadow">
+          <h3 class="font-semibold text-lg mb-2">🥣 Feed & Water</h3>
+          <p>Provide clean food and fresh water daily, especially during hot Bangalore summers.</p>
+        </div>
+
+        <div class="bg-emerald-50 p-6 rounded-2xl shadow">
+          <h3 class="font-semibold text-lg mb-2">💉 Medical Help</h3>
+          <p>Contact local vets or animal NGOs if you see injured or sick animals.</p>
+        </div>
+
+        <div class="bg-emerald-50 p-6 rounded-2xl shadow">
+          <h3 class="font-semibold text-lg mb-2">🏠 Shelter</h3>
+          <p>Provide temporary shelter during heavy rain or cold nights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section id="tips" class="py-16">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-10">Helpful Tips</h2>
+
+      <ul class="space-y-4 text-lg max-w-3xl mx-auto list-disc list-inside">
+        <li>Do not disturb sleeping animals.</li>
+        <li>Avoid feeding spicy or salty food.</li>
+        <li>Keep water bowls in shaded areas.</li>
+        <li>Encourage adoption instead of buying pets.</li>
+        <li>Report cruelty to local authorities or NGOs.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- User Input Section -->
+  <section id="submit" class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-8">Share Your Ideas or Help Requests</h2>
+
+      <form id="ideaForm" class="space-y-4">
+        <input
+          type="text"
+          id="name"
+          placeholder="Your name"
+          required
+          class="w-full p-3 border rounded-xl"
+        />
+
+        <textarea
+          id="message"
+          placeholder="Write your suggestion, tip, or help request..."
+          required
+          class="w-full p-3 border rounded-xl h-28"
+        ></textarea>
+
+        <button
+          type="submit"
+          class="bg-emerald-600 text-white px-6 py-3 rounded-xl hover:bg-emerald-700"
+        >
+          Submit
+        </button>
+      </form>
+
+      <!-- Display Area -->
+      <div class="mt-10">
+        <h3 class="text-xl font-semibold mb-4">Community Contributions</h3>
+        <div id="ideasList" class="space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 text-sm text-gray-600">
+    Made with ❤️ for Bangalore street animals
+  </footer>
+
+  <!-- JavaScript to store inputs locally -->
+  <script>
+    const form = document.getElementById('ideaForm');
+    const ideasList = document.getElementById('ideasList');
+
+    let ideas = JSON.parse(localStorage.getItem('ideas')) || [];
+
+    function renderIdeas() {
+      ideasList.innerHTML = '';
+      ideas.forEach(idea => {
+        const div = document.createElement('div');
+        div.className = 'bg-emerald-50 p-3 rounded-xl shadow';
+        div.innerHTML = `<strong>${idea.name}</strong>: ${idea.message}`;
+        ideasList.appendChild(div);
+      });
+    }
+
+    renderIdeas();
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const message = document.getElementById('message').value;
+
+      ideas.push({ name, message });
+      localStorage.setItem('ideas', JSON.stringify(ideas));
+
+      form.reset();
+      renderIdeas();
+    });
+  </script>
+
+</body>
+</html>
